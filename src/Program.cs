@@ -89,7 +89,9 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 var app = builder.Build();
 
-if(app.Environment.IsDevelopment()){
+// Keep production error handling enabled; expose only Swagger documentation.
+var swaggerEnabled = app.Configuration.GetValue<bool>("Swagger:Enabled", app.Environment.IsDevelopment() || app.Environment.IsProduction());
+if (swaggerEnabled){
     app.UseSwagger();
     app.UseSwaggerUI(c => {
         c.SwaggerEndpoint("/swagger/v1/swagger.json", "API Documentation v1");
